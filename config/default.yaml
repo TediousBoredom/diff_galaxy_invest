@@ -1,0 +1,31 @@
+data:
+  symbols:
+    - AAPL
+    - MSFT
+    - GOOGL
+  start_date: "2023-01-01"
+  end_date: "2024-01-01"
+  lookback_window: 60
+
+model:
+  feature_dim: 10
+  condition_dim: 64
+  hidden_dim: 128
+  num_steps: 1000
+  objective_dim: 64
+
+training:
+  batch_size: 32
+  num_epochs: 100
+  learning_rate: 0.001
+  device: "cuda"
+  checkpoint_dir: "./checkpoints"
+
+trading:
+  initial_capital: 100000.0
+  strategies:
+    - profit_maximize
+    - high_freq_double
+    - full_position_bottom
+    - short_at_peak
+
